@@ -9,10 +9,10 @@
     <string name="add_favorite">Dodaj %1$s do swoich stacji</string>
     <string name="remove_favorite">Usuń %1$s ze swoich stacji</string>
     <string name="near_me">Pokaż stacje w pobliżu</string>
-    <string name="location_denied">Brak zgody na lokalizację. Nadal możesz szukać po mieście.</string>
+    <string name="location_denied">Brak dostępu do lokalizacji. Nadal możesz wyszukać miasto.</string>
     <string name="location_unavailable">Nie udało się teraz ustalić lokalizacji.</string>
     <string name="distance_km">%1$s km</string>
-    <string name="favorites_empty">Stuknij ♡ przy stacji, aby widzieć tu jakość powietrza.</string>
+    <string name="favorites_empty">Dotknij ♡ przy stacji, aby widzieć tu jakość powietrza.</string>
     <string name="loading_first_time">Pobieram listę stacji…</string>
     <string name="first_load_failed">Nie udało się pobrać listy stacji. Sprawdź połączenie.</string>
 </resources>

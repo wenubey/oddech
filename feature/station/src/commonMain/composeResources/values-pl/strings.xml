@@ -3,13 +3,13 @@
     <string name="add_favorite">Dodaj do swoich stacji</string>
     <string name="remove_favorite">Usuń ze swoich stacji</string>
     <string name="index_updated">Indeks jakości powietrza · aktualizacja %1$s</string>
-    <string name="index_missing">Ta stacja nie ma teraz indeksu</string>
-    <string name="section_pollutants">Według zanieczyszczeń</string>
+    <string name="index_missing">Brak aktualnego indeksu dla tej stacji</string>
+    <string name="section_pollutants">Zanieczyszczenia</string>
     <string name="section_measurements">Ostatnie 24 godziny</string>
     <string name="latest_value">Teraz %1$s %2$s</string>
     <string name="chart_min">min %1$s</string>
     <string name="chart_max">maks %1$s</string>
-    <string name="chart_description">%1$s z ostatnich 24 godzin, od %2$s do %3$s %4$s, ostatnio %5$s</string>
+    <string name="chart_description">%1$s w ciągu ostatnich 24 godzin: od %2$s do %3$s %4$s, ostatni odczyt %5$s</string>
     <string name="no_measurements">Brak odczytów z ostatnich 24 godzin</string>
     <string name="critical_pollutant">Główna przyczyna: %1$s</string>
 </resources>
