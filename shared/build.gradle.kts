@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.oddech.kmp.compose)
+    alias(libs.plugins.kotlinSerialization)
 }
 
 kotlin {
@@ -15,6 +16,7 @@ kotlin {
         commonMain.dependencies {
             api(project(":core:model"))
             implementation(project(":core:data"))
+            implementation(project(":core:database"))
             implementation(project(":core:location"))
             implementation(project(":core:designsystem"))
             implementation(project(":feature:stations"))
