@@ -10,8 +10,7 @@ adb shell am force-stop $app   # a fresh start leaves the search field unfocused
 adb shell am start -W -n $app/.MainActivity >/dev/null; sleep 4
 capture "$RAW" list
 
-adb shell input tap 657 1080; sleep 4;           capture "$RAW" detail   # second favourite card
-adb shell input swipe 640 2300 640 900 500; sleep 2; capture "$RAW" chart
+adb shell input tap 657 1080; sleep 4;           capture "$RAW" detail   # second favourite card; fits one screen, chart included
 adb shell input keyevent KEYCODE_BACK; sleep 2
 
 adb shell input keyevent KEYCODE_HOME; sleep 3; capture "$RAW" widget

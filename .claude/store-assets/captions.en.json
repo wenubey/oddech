@@ -6,8 +6,7 @@
   "dark_caption": "#7DD3FC",
   "shots": [
     { "raw": "list", "caption": "The air at your stations,\nall in one place" },
-    { "raw": "detail", "caption": "A rating for\nevery pollutant" },
-    { "raw": "chart", "caption": "The last 24 hours\nat a glance" },
+    { "raw": "detail", "caption": "Every pollutant and\nthe last 24 hours" },
     { "raw": "widget", "caption": "Air quality on\nyour home screen" },
     { "raw": "dark", "caption": "Easy on the eyes\nat night", "dark": true }
   ]

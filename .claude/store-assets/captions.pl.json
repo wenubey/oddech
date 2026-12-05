@@ -6,8 +6,7 @@
   "dark_caption": "#7DD3FC",
   "shots": [
     { "raw": "list", "caption": "Powietrze na Twoich\nstacjach w jednym miejscu" },
-    { "raw": "detail", "caption": "Ocena dla każdego\nzanieczyszczenia" },
-    { "raw": "chart", "caption": "Ostatnie 24 godziny\nna wykresie" },
+    { "raw": "detail", "caption": "Każde zanieczyszczenie\ni wykres z 24 godzin" },
     { "raw": "widget", "caption": "Jakość powietrza\nna ekranie głównym" },
     { "raw": "dark", "caption": "Wygodnie także\nw nocy", "dark": true }
   ]
