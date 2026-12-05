@@ -6,7 +6,7 @@ Keep them in sync with the code: a new permission, SDK or network call means rev
 ## App content
 | Form | Answer | Why |
 |---|---|---|
-| Privacy policy | URL of `docs/privacy-policy.md` once published (GitHub Pages) | |
+| Privacy policy | https://wenubey.github.io/oddech/privacy-policy.html | `docs/privacy-policy.md` via GitHub Pages |
 | Ads | No ads | |
 | App access | All functionality available without special access | No login |
 | Content rating (IARC) | Utility/Reference; no violence, sex, language, drugs, gambling, user interaction or sharing of location with others | Rating expected: PEGI 3 / Everyone |

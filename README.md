@@ -1,27 +1,98 @@
-This is a Kotlin Multiplatform project targeting Android, iOS, Desktop (JVM).
+# Oddech — Air quality in Poland
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+[![CI](https://github.com/wenubey/oddech/actions/workflows/ci.yml/badge.svg)](https://github.com/wenubey/oddech/actions/workflows/ci.yml)
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+*Oddech* means "breath" in Polish. The app shows the current air quality index from all 280+
+monitoring stations of Poland's Chief Inspectorate of Environmental Protection (GIOŚ), on
+**Android, iOS, macOS, Windows and Linux** from one Kotlin Multiplatform codebase with a shared Compose UI.
+No account, no ads, no tracking.
 
-### Running the apps
+<p>
+  <img src="androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/1.png" width="200" alt="Your stations">
+  <img src="androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/2.png" width="200" alt="Station detail with a 24-hour chart">
+  <img src="androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/3.png" width="200" alt="Home-screen widget">
+  <img src="androidApp/src/main/play/listings/en-US/graphics/phone-screenshots/4.png" width="200" alt="Dark theme">
+</p>
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+## Features
 
-- Android app: `./gradlew :androidApp:assembleDebug`
-- Desktop app:
-  - Hot reload: `./gradlew :desktopApp:hotRun --auto`
-  - Standard run: `./gradlew :desktopApp:run`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+- Favourite stations with the index from *Very good* to *Very bad* in the official GIOŚ colours, always with a text label
+- Per-pollutant ratings (PM2.5, PM10, NO₂, O₃, SO₂) and a 24-hour chart for every sensor
+- Search by city or street, with or without Polish characters
+- "Near you": approximate location, used once and only on the device (Android, iOS)
+- Android home-screen widget, refreshed hourly by WorkManager
+- Offline-first: the last data is cached and shown without a connection
+- Polish and English, light and dark theme
 
----
+## Tech
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+| Area | Choice |
+|---|---|
+| Platforms | Kotlin Multiplatform: Android, iOS, desktop JVM (macOS, Windows, Linux) |
+| UI | Compose Multiplatform, Material 3, type-safe navigation; Glance for the Android widget |
+| Architecture | MVVM with unidirectional data flow; one immutable `UiState` per screen via `StateFlow` |
+| Data | Ktor + kotlinx.serialization (GIOŚ REST API), SQLDelight cache, offline-first repositories with cache windows |
+| DI | Koin |
+| Build | Multi-module with convention plugins in `build-logic`, version catalog, R8 for Android release |
+| CI/CD | GitHub Actions; tag-driven releases to Google Play and desktop installers on GitHub Releases |
+
+```
+core/
+├── model          plain Kotlin models (Station, AirQualityLevel, Pollutant, …)
+├── network        GIOŚ API client and DTO mapping
+├── database       SQLDelight schema and platform drivers
+├── data           offline-first repositories, cache policy, Koin module
+├── location       LocationProvider (Android LocationManager, iOS CoreLocation, none on desktop)
+└── designsystem   theme, level colours, components, line chart
+feature/
+├── stations       list, search, favourites, near you
+└── station        detail: index, pollutants, readings chart
+shared/            App(), navigation, Koin setup (the iOS framework)
+androidApp/        Android entry point, widget, refresh worker
+desktopApp/        desktop entry point and installers
+iosApp/            Xcode project
+```
+
+## Build and run
+
+```bash
+./gradlew :androidApp:installDebug        # Android
+./gradlew :desktopApp:run                 # desktop
+open iosApp/iosApp.xcodeproj              # iOS: run the iosApp scheme
+```
+
+## Tests
+
+```bash
+./gradlew jvmTest                         # shared logic, view models and Compose UI tests (desktop renderer)
+./gradlew iosSimulatorArm64Test           # the same common tests on the iOS simulator
+./gradlew :androidApp:testDebugUnitTest   # Android-only code (widget)
+```
+
+## Desktop installers
+
+Each release attaches a `.dmg` (macOS), `.msi` (Windows) and `.deb` (Linux) to the
+[GitHub release](https://github.com/wenubey/oddech/releases). They are not code-signed:
+
+- **macOS:** after copying Oddech to Applications, right-click it → *Open* → *Open* the first time.
+- **Windows:** SmartScreen may warn about an unknown publisher → *More info* → *Run anyway*.
+
+## Releasing
+
+```bash
+git tag -a v1.2.3 -m "What changed" && git push origin v1.2.3
+```
+
+[`release.yml`](.github/workflows/release.yml) runs the tests, uploads the signed bundle to Play's
+internal track, builds the desktop installers on macOS, Windows and Linux runners, publishes a GitHub
+release, then waits for approval to promote the same bundle to production. The Play listing,
+graphics and "What's new" text (Polish and English) live in
+[`androidApp/src/main/play`](androidApp/src/main/play).
+
+The pipeline is set up with the skills and agents from
+[claude-android-skills](https://github.com/wenubey/claude-android-skills).
+
+## Data and privacy
+
+Data: Główny Inspektorat Ochrony Środowiska (GIOŚ), public API. Oddech is an independent app and is
+not affiliated with GIOŚ. [Privacy policy](https://wenubey.github.io/oddech/privacy-policy.html).
