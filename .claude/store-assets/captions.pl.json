@@ -1,0 +1,14 @@
+{
+  "font": ".claude/store-assets/Roboto.ttf",
+  "background": "#0369A1",
+  "caption": "#FFFFFF",
+  "dark_background": "#0B1620",
+  "dark_caption": "#7DD3FC",
+  "shots": [
+    { "raw": "list", "caption": "Powietrze na Twoich\nstacjach w jednym miejscu" },
+    { "raw": "detail", "caption": "Ocena dla każdego\nzanieczyszczenia" },
+    { "raw": "chart", "caption": "Ostatnie 24 godziny\nna wykresie" },
+    { "raw": "widget", "caption": "Jakość powietrza\nna ekranie głównym" },
+    { "raw": "dark", "caption": "Wygodnie także\nw nocy", "dark": true }
+  ]
+}
