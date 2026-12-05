@@ -1,0 +1,20 @@
+<resources>
+    <string name="level_very_good">Bardzo dobry</string>
+    <string name="level_good">Dobry</string>
+    <string name="level_moderate">Umiarkowany</string>
+    <string name="level_sufficient">Dostateczny</string>
+    <string name="level_bad">Zły</string>
+    <string name="level_very_bad">Bardzo zły</string>
+    <string name="level_no_data">Brak danych</string>
+
+    <string name="pollutant_pm10">PM10</string>
+    <string name="pollutant_pm25">PM2,5</string>
+    <string name="pollutant_no2">NO₂</string>
+    <string name="pollutant_o3">O₃</string>
+    <string name="pollutant_so2">SO₂</string>
+
+    <string name="status_offline">Pokazuję zapisane dane — brak połączenia z GIOŚ</string>
+    <string name="status_retry">Ponów</string>
+    <string name="updated_at">Zaktualizowano %1$s</string>
+    <string name="data_source">Dane: Główny Inspektorat Ochrony Środowiska (GIOŚ)</string>
+</resources>

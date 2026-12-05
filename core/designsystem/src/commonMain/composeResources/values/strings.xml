@@ -1,0 +1,20 @@
+<resources>
+    <string name="level_very_good">Very good</string>
+    <string name="level_good">Good</string>
+    <string name="level_moderate">Moderate</string>
+    <string name="level_sufficient">Sufficient</string>
+    <string name="level_bad">Bad</string>
+    <string name="level_very_bad">Very bad</string>
+    <string name="level_no_data">No data</string>
+
+    <string name="pollutant_pm10">PM10</string>
+    <string name="pollutant_pm25">PM2.5</string>
+    <string name="pollutant_no2">NO₂</string>
+    <string name="pollutant_o3">O₃</string>
+    <string name="pollutant_so2">SO₂</string>
+
+    <string name="status_offline">Showing saved data — couldn't reach GIOŚ</string>
+    <string name="status_retry">Retry</string>
+    <string name="updated_at">Updated %1$s</string>
+    <string name="data_source">Data: Chief Inspectorate of Environmental Protection (GIOŚ)</string>
+</resources>
