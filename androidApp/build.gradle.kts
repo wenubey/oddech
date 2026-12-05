@@ -12,6 +12,15 @@ kotlin {
 }
 dependencies {
     implementation(project(":shared"))
+    implementation(project(":core:location"))
+    implementation(project(":core:data"))
+    implementation(project(":core:model"))
+    implementation(project(":core:designsystem"))
+    implementation(libs.androidx.glance.appwidget)
+    implementation(libs.androidx.glance.material3)
+    implementation(libs.androidx.work.runtime)
+    testImplementation(libs.kotlin.test.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.koin.android)

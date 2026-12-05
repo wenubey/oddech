@@ -1,0 +1,11 @@
+<resources>
+    <string name="widget_description">Jakość powietrza na Twoich stacjach</string>
+    <string name="widget_empty">Dodaj stację do „Twoich stacji” w Oddech</string>
+    <string name="level_very_good">Bardzo dobry</string>
+    <string name="level_good">Dobry</string>
+    <string name="level_moderate">Umiarkowany</string>
+    <string name="level_sufficient">Dostateczny</string>
+    <string name="level_bad">Zły</string>
+    <string name="level_very_bad">Bardzo zły</string>
+    <string name="level_no_data">Brak danych</string>
+</resources>

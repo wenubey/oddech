@@ -1,14 +1,46 @@
 package com.wenubey.oddech
 
+import android.Manifest
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.glance.appwidget.updateAll
+import androidx.lifecycle.lifecycleScope
+import com.wenubey.oddech.widget.OddechWidget
+import kotlinx.coroutines.launch
+import com.wenubey.oddech.core.location.LocationPermissionBridge
+import org.koin.android.ext.android.inject
 
 class MainActivity : ComponentActivity() {
+
+    private val locationPermission: LocationPermissionBridge by inject()
+
+    private val permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        locationPermission.onResult(granted)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContent { App() }
+        locationPermission.attach { permissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION) }
+        val startStationId = intent.getIntExtra(EXTRA_STATION_ID, -1).takeIf { it >= 0 }
+        setContent { App(startStationId = startStationId) }
+    }
+
+    /** Favourites may have changed while the app was open; redraw the widgets as the user leaves. */
+    override fun onStop() {
+        super.onStop()
+        lifecycleScope.launch { OddechWidget().updateAll(applicationContext) }
+    }
+
+    override fun onDestroy() {
+        locationPermission.detach()
+        super.onDestroy()
+    }
+
+    companion object {
+        const val EXTRA_STATION_ID = "stationId"
     }
 }

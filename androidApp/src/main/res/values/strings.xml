@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">Oddech</string>
+    <string name="widget_description">Air quality at your stations</string>
+    <string name="widget_empty">Add a station to “Your stations” in Oddech</string>
+    <string name="level_very_good">Very good</string>
+    <string name="level_good">Good</string>
+    <string name="level_moderate">Moderate</string>
+    <string name="level_sufficient">Sufficient</string>
+    <string name="level_bad">Bad</string>
+    <string name="level_very_bad">Very bad</string>
+    <string name="level_no_data">No data</string>
 </resources>
