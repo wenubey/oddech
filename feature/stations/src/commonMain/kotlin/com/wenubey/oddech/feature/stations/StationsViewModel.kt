@@ -8,10 +8,13 @@ import com.wenubey.oddech.core.location.LocationResult
 import com.wenubey.oddech.core.model.AirQualityLevel
 import com.wenubey.oddech.core.model.GeoPoint
 import com.wenubey.oddech.core.model.StationSummary
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -56,6 +59,8 @@ private data class Controls(
 class StationsViewModel(
     private val stations: StationRepository,
     private val locationProvider: LocationProvider,
+    /** Filtering and sorting run here on every keystroke; off the main thread keeps typing smooth. */
+    computation: CoroutineDispatcher = Dispatchers.Default,
 ) : ViewModel() {
 
     private val controls = MutableStateFlow(
@@ -74,7 +79,7 @@ class StationsViewModel(
             showOffline = c.showOffline,
             location = c.location,
         )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), StationsUiState())
+    }.flowOn(computation).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), StationsUiState())
 
     init {
         refresh(force = false)
