@@ -45,6 +45,7 @@ import com.wenubey.oddech.core.designsystem.SectionHeader
 import com.wenubey.oddech.core.designsystem.label
 import com.wenubey.oddech.core.designsystem.tabular
 import com.wenubey.oddech.core.model.AirQualityLevel
+import com.wenubey.oddech.core.model.Pollutant
 import com.wenubey.oddech.feature.station.generated.resources.Res
 import com.wenubey.oddech.feature.station.generated.resources.add_favorite
 import com.wenubey.oddech.feature.station.generated.resources.back
@@ -159,7 +160,7 @@ private fun SensorChips(state: StationUiState, onSelectSensor: (Int) -> Unit) {
             FilterChip(
                 selected = sensor.id == state.selectedSensorId,
                 onClick = { onSelectSensor(sensor.id) },
-                label = { Text(prettyCode(sensor.code)) },
+                label = { Text(sensorName(sensor.code)) },
                 modifier = Modifier.testTag("Sensor-${sensor.code}"),
             )
         }
@@ -177,7 +178,7 @@ private fun Readings(state: StationUiState) {
     val latest = readings.last().value
     val min = readings.minOf { it.value }
     val max = readings.maxOf { it.value }
-    val name = prettyCode(sensor.code)
+    val name = sensorName(sensor.code)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             stringResource(Res.string.latest_value, formatValue(latest), state.unit),
@@ -195,6 +196,10 @@ private fun Readings(state: StationUiState) {
         )
     }
 }
+
+/** Index pollutants use the same translated label as their rows ("PM2,5" in Polish); other sensors their code. */
+@Composable
+private fun sensorName(code: String): String = Pollutant.fromCode(code)?.label() ?: prettyCode(code)
 
 /** "PM2.5" → "PM2.5", "NO2" → "NO₂", "C6H6" → "C₆H₆". */
 internal fun prettyCode(code: String): String = code.map { c ->

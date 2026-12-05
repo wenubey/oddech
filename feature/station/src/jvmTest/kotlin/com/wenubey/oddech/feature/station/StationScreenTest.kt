@@ -13,6 +13,7 @@ import com.wenubey.oddech.core.designsystem.OddechTheme
 import com.wenubey.oddech.core.model.AirQualityLevel
 import com.wenubey.oddech.core.model.Measurement
 import com.wenubey.oddech.core.model.Pollutant
+import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.time.Instant
@@ -43,6 +44,20 @@ class StationScreenTest {
         onNodeWithTag("LatestValue").assertIsDisplayed()
         onNodeWithText("Now 55 µg/m³").assertIsDisplayed()
         onNodeWithContentDescription("PM2.5 over the last 24 hours, from 40 to 55 µg/m³, latest 55").assertExists()
+    }
+
+    @Test
+    fun sensorChipUsesThePollutantLabelOfTheLocale() {
+        val default = Locale.getDefault()
+        Locale.setDefault(Locale.forLanguageTag("pl-PL"))
+        try {
+            runComposeUiTest {
+                setContent { OddechTheme { StationScreen(state, {}, {}, {}, {}) } }
+                onAllNodesWithText("PM2,5").assertCountEquals(2) // row and chip agree on the Polish decimal comma
+            }
+        } finally {
+            Locale.setDefault(default)
+        }
     }
 
     @Test
