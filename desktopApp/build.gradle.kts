@@ -10,7 +10,7 @@ dependencies {
     implementation(project(":shared"))
 
     implementation(libs.compose.ui)
-    implementation(libs.kotlinx.coroutinesSwing)
+    implementation(libs.kotlinx.coroutines.swing)
 
     implementation(libs.compose.uiToolingPreview)
 }

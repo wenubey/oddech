@@ -1,6 +1,7 @@
 rootProject.name = "Oddech"
 
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google {
             mavenContent {
@@ -34,3 +35,11 @@ plugins {
 include(":androidApp")
 include(":desktopApp")
 include(":shared")
+include(":core:model")
+include(":core:network")
+include(":core:database")
+include(":core:data")
+include(":core:location")
+include(":core:designsystem")
+include(":feature:stations")
+include(":feature:station")

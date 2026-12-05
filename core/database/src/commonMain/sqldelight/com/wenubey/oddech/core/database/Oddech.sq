@@ -1,0 +1,56 @@
+-- Every monitoring station, refreshed at most once a day.
+CREATE TABLE station (
+    id INTEGER NOT NULL PRIMARY KEY,
+    code TEXT NOT NULL,
+    name TEXT NOT NULL,
+    city TEXT NOT NULL,
+    commune TEXT,
+    district TEXT,
+    voivodeship TEXT,
+    street TEXT,
+    latitude REAL NOT NULL,
+    longitude REAL NOT NULL
+);
+
+CREATE TABLE favorite (
+    station_id INTEGER NOT NULL PRIMARY KEY,
+    added_at INTEGER NOT NULL
+);
+
+-- Latest air-quality index of a station. level: 0 (very good) … 5 (very bad), -1 = no index.
+CREATE TABLE air_index (
+    station_id INTEGER NOT NULL PRIMARY KEY,
+    level INTEGER NOT NULL,
+    calculated_at INTEGER NOT NULL,
+    critical_pollutant TEXT,
+    fetched_at INTEGER NOT NULL
+);
+
+CREATE TABLE pollutant_index (
+    station_id INTEGER NOT NULL,
+    pollutant TEXT NOT NULL,
+    level INTEGER NOT NULL,
+    PRIMARY KEY (station_id, pollutant)
+);
+
+CREATE TABLE sensor (
+    id INTEGER NOT NULL PRIMARY KEY,
+    station_id INTEGER NOT NULL,
+    pollutant_code TEXT NOT NULL,
+    pollutant_name TEXT NOT NULL
+);
+
+CREATE INDEX sensor_station ON sensor(station_id);
+
+CREATE TABLE measurement (
+    sensor_id INTEGER NOT NULL,
+    measured_at INTEGER NOT NULL,
+    value REAL NOT NULL,
+    PRIMARY KEY (sensor_id, measured_at)
+);
+
+-- When a piece of data was last refreshed, keyed like "stations" or "index:114".
+CREATE TABLE sync_state (
+    key TEXT NOT NULL PRIMARY KEY,
+    synced_at INTEGER NOT NULL
+);
