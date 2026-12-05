@@ -61,6 +61,9 @@ import com.wenubey.oddech.feature.station.generated.resources.section_pollutants
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Instant
 
 @Composable
 fun StationRoute(
@@ -187,6 +190,8 @@ private fun Readings(state: StationUiState) {
             minLabel = stringResource(Res.string.chart_min, formatValue(min)),
             maxLabel = stringResource(Res.string.chart_max, formatValue(max)),
             modifier = Modifier.fillMaxWidth(),
+            startLabel = clockTime(readings.first().measuredAt),
+            endLabel = clockTime(readings.last().measuredAt),
         )
     }
 }
@@ -195,6 +200,10 @@ private fun Readings(state: StationUiState) {
 internal fun prettyCode(code: String): String = code.map { c ->
     if (c.isDigit() && !code.startsWith("PM")) "₀₁₂₃₄₅₆₇₈₉"[c - '0'] else c
 }.joinToString("")
+
+/** Local wall-clock time, e.g. "21:00". */
+internal fun clockTime(instant: Instant, timeZone: TimeZone = TimeZone.currentSystemDefault()): String =
+    instant.toLocalDateTime(timeZone).let { "${it.hour.toString().padStart(2, '0')}:${it.minute.toString().padStart(2, '0')}" }
 
 /** One decimal under 10, whole numbers above. */
 internal fun formatValue(value: Double): String =

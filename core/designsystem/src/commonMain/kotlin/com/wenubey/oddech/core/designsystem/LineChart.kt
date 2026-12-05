@@ -3,6 +3,8 @@ package com.wenubey.oddech.core.designsystem
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
@@ -33,6 +35,9 @@ fun LineChart(
     minLabel: String,
     maxLabel: String,
     modifier: Modifier = Modifier,
+    /** Time of the first and last point, shown under the chart's left and right edges. */
+    startLabel: String? = null,
+    endLabel: String? = null,
 ) {
     val line = MaterialTheme.colorScheme.primary
     val grid = MaterialTheme.colorScheme.outlineVariant
@@ -77,5 +82,12 @@ fun LineChart(
             drawCircle(line, radius = 5.dp.toPx(), center = toOffset(sorted.last()))
         }
         Text(minLabel, style = MaterialTheme.typography.labelSmall.tabular(), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (startLabel != null || endLabel != null) {
+            Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
+                Text(startLabel.orEmpty(), style = MaterialTheme.typography.labelSmall.tabular(), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.weight(1f))
+                Text(endLabel.orEmpty(), style = MaterialTheme.typography.labelSmall.tabular(), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
     }
 }

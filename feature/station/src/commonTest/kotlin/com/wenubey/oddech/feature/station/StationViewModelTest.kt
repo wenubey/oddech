@@ -137,5 +137,6 @@ class StationViewModelTest {
         assertEquals("C₆H₆", prettyCode("C6H6"))
         assertEquals("4.5", formatValue(4.56))
         assertEquals("120", formatValue(120.7))
+        assertEquals("20:00", clockTime(Instant.parse("2026-12-05T19:00:00Z"), TimeZone.of("Europe/Warsaw")))
     }
 }

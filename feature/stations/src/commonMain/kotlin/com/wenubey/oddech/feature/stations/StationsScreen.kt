@@ -133,7 +133,7 @@ private fun StationsList(
                 if (state.location != LocationStatus.Unsupported) {
                     item(key = "near-header") { SectionHeader(stringResource(Res.string.section_nearby)) }
                     when (state.location) {
-                        LocationStatus.Found -> items(state.nearby, key = { "near-${it.id}" }) { StationRow(it, onOpenStation, onToggleFavorite) }
+                        LocationStatus.Found -> items(state.nearby, key = { "near-${it.id}" }) { StationRow(it, onOpenStation, onToggleFavorite, showDistance = true) }
                         LocationStatus.Locating -> item(key = "near-loading") { CircularProgressIndicator(Modifier.padding(8.dp)) }
                         else -> item(key = "near-button") { NearMe(state.location, onNearMe) }
                     }
@@ -188,7 +188,13 @@ private fun FavoriteCard(row: StationRowUi, onOpen: (Int) -> Unit, onToggleFavor
 }
 
 @Composable
-private fun StationRow(row: StationRowUi, onOpen: (Int) -> Unit, onToggleFavorite: (Int, Boolean) -> Unit) {
+private fun StationRow(
+    row: StationRowUi,
+    onOpen: (Int) -> Unit,
+    onToggleFavorite: (Int, Boolean) -> Unit,
+    /** Only the "near you" list shows distances; in the alphabetical list they'd just be noise. */
+    showDistance: Boolean = false,
+) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -198,7 +204,7 @@ private fun StationRow(row: StationRowUi, onOpen: (Int) -> Unit, onToggleFavorit
             .testTag("Station-${row.id}"),
     ) {
         Column(Modifier.weight(1f)) { StationTitle(row) }
-        row.distanceKm?.let {
+        row.distanceKm?.takeIf { showDistance }?.let {
             Text(
                 stringResource(Res.string.distance_km, formatKm(it)),
                 style = MaterialTheme.typography.labelMedium,
