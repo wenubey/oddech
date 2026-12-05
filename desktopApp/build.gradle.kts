@@ -22,9 +22,13 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "Oddech"
-            packageVersion = "1.0.0"
+            // Same -PversionName as the Android build; DMG needs MAJOR > 0.
+            packageVersion = providers.gradleProperty("versionName").orNull ?: "1.0.0"
             description = "Air quality in Poland, from GIOŚ stations"
             vendor = "wenubey"
+            // jpackage bundles a trimmed runtime. java.sql is for the SQLite JDBC driver, which jdeps
+            // does not detect; the other two are what suggestRuntimeModules reports.
+            modules("java.instrument", "java.sql", "jdk.unsupported")
 
             macOS {
                 bundleID = "com.wenubey.oddech"

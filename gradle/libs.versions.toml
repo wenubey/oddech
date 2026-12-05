@@ -10,6 +10,7 @@ androidx-glance = "1.2.0"
 androidx-lifecycle = "2.11.0"
 androidx-navigation = "2.10.0"
 androidx-testRunner = "1.7.0"
+gradlePlayPublisher = "4.1.2"
 androidx-work = "2.12.0"
 composeMultiplatform = "1.13.0"
 koin = "4.2.2"
@@ -95,6 +96,7 @@ kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 sqldelight = { id = "app.cash.sqldelight", version.ref = "sqldelight" }
+playPublisher = { id = "com.github.triplet.play", version.ref = "gradlePlayPublisher" }
 
 # Convention plugins (build-logic)
 oddech-kmp-library = { id = "oddech.kmp.library" }
