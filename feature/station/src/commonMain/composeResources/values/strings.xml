@@ -1,0 +1,15 @@
+<resources>
+    <string name="back">Back</string>
+    <string name="add_favorite">Add to your stations</string>
+    <string name="remove_favorite">Remove from your stations</string>
+    <string name="index_updated">Air quality index · updated %1$s</string>
+    <string name="index_missing">No index from this station right now</string>
+    <string name="section_pollutants">By pollutant</string>
+    <string name="section_measurements">Last 24 hours</string>
+    <string name="latest_value">Now %1$s %2$s</string>
+    <string name="chart_min">min %1$s</string>
+    <string name="chart_max">max %1$s</string>
+    <string name="chart_description">%1$s over the last 24 hours, from %2$s to %3$s %4$s, latest %5$s</string>
+    <string name="no_measurements">No readings in the last 24 hours</string>
+    <string name="critical_pollutant">Main cause: %1$s</string>
+</resources>
