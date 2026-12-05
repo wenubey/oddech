@@ -8,5 +8,8 @@ kotlin {
             api(project(":core:model"))
             implementation(libs.koin.core)
         }
+        androidMain.dependencies {
+            implementation(libs.androidx.core)
+        }
     }
 }
