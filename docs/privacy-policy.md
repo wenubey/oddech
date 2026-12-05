@@ -10,7 +10,7 @@ Oddech is an air-quality app by an independent developer (contact: mertfatihsims
 
 **Location.** If you tap "Show stations near me", the app asks for approximate location. It is used once, on your device, to sort stations by distance. It is not stored, sent anywhere or shared. You can refuse or revoke the permission at any time and keep searching by city.
 
-**Data stored on your device.** Your favourite stations and a cache of recently downloaded air-quality data are kept in the app's private storage so the app and the widget work offline. Uninstalling the app or clearing its data deletes them.
+**Data stored on your device.** Your favourite stations and a cache of recently downloaded air-quality data are kept in the app's private storage so the app and the widget work offline. Uninstalling the app or clearing its data deletes them. If device backup is turned on, Android may include this app data in your Google account backup, under your device's backup settings.
 
 **Children.** The app is not directed at children and collects no personal data from anyone.
 
@@ -24,7 +24,7 @@ Oddech to aplikacja o jakości powietrza od niezależnego dewelopera (kontakt: m
 
 **Lokalizacja.** Po dotknięciu „Pokaż stacje w pobliżu” aplikacja prosi o przybliżoną lokalizację. Jest ona użyta jednorazowo, na Twoim urządzeniu, do posortowania stacji według odległości. Nie jest zapisywana, wysyłana ani udostępniana. W każdej chwili możesz odmówić lub cofnąć zgodę i dalej wyszukiwać po mieście.
 
-**Dane na urządzeniu.** Twoje stacje i pamięć podręczna ostatnio pobranych danych są przechowywane w prywatnej pamięci aplikacji, aby aplikacja i widżet działały offline. Odinstalowanie aplikacji lub wyczyszczenie jej danych usuwa je.
+**Dane na urządzeniu.** Twoje stacje i pamięć podręczna ostatnio pobranych danych są przechowywane w prywatnej pamięci aplikacji, aby aplikacja i widżet działały offline. Odinstalowanie aplikacji lub wyczyszczenie jej danych usuwa je. Jeśli kopia zapasowa urządzenia jest włączona, Android może uwzględnić te dane w kopii zapasowej na Twoim koncie Google, zgodnie z ustawieniami urządzenia.
 
 **Dzieci.** Aplikacja nie jest skierowana do dzieci i nie zbiera od nikogo danych osobowych.
 
