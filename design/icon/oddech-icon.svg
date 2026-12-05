@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <!-- Source of truth for the Oddech icon. The Android adaptive icon (res/drawable/ic_launcher_*.xml)
+       uses the same 108-unit geometry; render.sh rasterises this file for iOS, desktop and Play. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0EA5E9"/>
+      <stop offset="1" stop-color="#0369A1"/>
+    </linearGradient>
+  </defs>
+  <rect id="bg" width="108" height="108" fill="url(#sky)"/>
+  <g transform="translate(54 54) scale(0.88) translate(-54 -54)">
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round">
+    <path d="M33 40 H69 a8 8 0 1 0 -8 -8"/>
+    <path d="M25 54 H68"/>
+    <path d="M37 68 H65 a8 8 0 1 1 -8 8"/>
+  </g>
+  <!-- "Good" air: the official GIOŚ level colour. -->
+  <circle cx="80" cy="54" r="4.5" fill="#B0DD10"/>
+  </g>
+</svg>
