@@ -1,0 +1,1 @@
+First release: air quality index from 280+ GIOŚ stations, nearby stations, 24-hour chart and a home-screen widget.

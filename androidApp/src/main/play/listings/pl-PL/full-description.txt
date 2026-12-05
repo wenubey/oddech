@@ -1,0 +1,29 @@
+Oddech pokazuje, czym oddychasz. Aktualny indeks jakości powietrza ze wszystkich stacji pomiarowych Głównego Inspektoratu Ochrony Środowiska (GIOŚ) w Polsce, w prostej i czytelnej formie.
+
+TWOJE STACJE
+• Dodaj stacje z domu, pracy czy szkoły dziecka do „Twoich stacji”
+• Indeks od „Bardzo dobry” do „Bardzo zły” w oficjalnych kolorach GIOŚ, zawsze z opisem słownym
+
+W POBLIŻU
+• Jednym dotknięciem pokaż stacje najbliżej Ciebie
+• Wystarczy przybliżona lokalizacja i nigdy nie opuszcza ona telefonu
+
+SZCZEGÓŁY STACJI
+• Ocena osobno dla PM2,5, PM10, NO₂, O₃ i SO₂
+• Wykres odczytów z ostatnich 24 godzin dla każdego czujnika
+• Wyszukiwanie po mieście lub ulicy, także bez polskich znaków
+
+WIDŻET NA EKRAN GŁÓWNY
+• Kolorowa karta z jakością powietrza na Twojej stacji
+• Większy widżet pokazuje do trzech stacji
+• Odświeża się co godzinę
+
+DZIAŁA BEZ ZASIĘGU
+• Ostatnie dane są zapisywane w telefonie i widoczne także offline
+• Jasny i ciemny motyw
+• Po polsku i po angielsku
+
+PRYWATNOŚĆ
+Bez konta, bez reklam, bez śledzenia. Aplikacja łączy się wyłącznie z publicznym API GIOŚ.
+
+Dane: Główny Inspektorat Ochrony Środowiska (GIOŚ). Oddech jest niezależną aplikacją i nie jest powiązany z GIOŚ ani z żadnym urzędem.

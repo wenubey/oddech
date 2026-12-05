@@ -1,0 +1,29 @@
+Oddech ("breath" in Polish) shows you what you're breathing. The current air quality index from every monitoring station of Poland's Chief Inspectorate of Environmental Protection (GIOŚ), in a simple, readable form.
+
+YOUR STATIONS
+• Keep the stations near your home, work or your child's school in "Your stations"
+• The index from "Very good" to "Very bad" in the official GIOŚ colours, always with a text label
+
+NEAR YOU
+• One tap shows the stations closest to you
+• Approximate location is enough, and it never leaves your phone
+
+STATION DETAILS
+• A separate rating for PM2.5, PM10, NO₂, O₃ and SO₂
+• A chart of the last 24 hours of readings for every sensor
+• Search by city or street, with or without Polish characters
+
+HOME-SCREEN WIDGET
+• A coloured card with the air quality at your station
+• The larger widget shows up to three stations
+• Refreshes every hour
+
+WORKS WITHOUT SIGNAL
+• The latest data is saved on your phone and stays visible offline
+• Light and dark themes
+• English and Polish
+
+PRIVATE BY DESIGN
+No account, no ads, no tracking. The app only talks to the public GIOŚ API.
+
+Data: Chief Inspectorate of Environmental Protection (GIOŚ). Oddech is an independent app and is not affiliated with GIOŚ or any government body.
