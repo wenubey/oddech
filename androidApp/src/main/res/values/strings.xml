@@ -1,6 +1,7 @@
 <resources>
-    <string name="app_name">Oddech</string>
+    <string name="app_name" translatable="false">Oddech</string>
     <string name="widget_description">Air quality at your stations</string>
+    <string name="widget_preview_station" translatable="false">Kraków, Al. Krasińskiego</string>
     <string name="widget_empty">Add a station to “Your stations” in Oddech</string>
     <string name="level_very_good">Very good</string>
     <string name="level_good">Good</string>
