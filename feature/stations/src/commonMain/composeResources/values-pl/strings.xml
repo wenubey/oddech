@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Oddech</string>
+    <string name="search_hint">Szukaj miasta lub stacji</string>
+    <string name="clear_search">Wyczyść wyszukiwanie</string>
+    <string name="section_favorites">Twoje stacje</string>
+    <string name="section_nearby">W pobliżu</string>
+    <string name="section_all">Wszystkie stacje (%1$d)</string>
+    <string name="no_results">Brak stacji pasujących do „%1$s”</string>
+    <string name="add_favorite">Dodaj %1$s do swoich stacji</string>
+    <string name="remove_favorite">Usuń %1$s ze swoich stacji</string>
+    <string name="near_me">Pokaż stacje w pobliżu</string>
+    <string name="location_denied">Brak zgody na lokalizację. Nadal możesz szukać po mieście.</string>
+    <string name="location_unavailable">Nie udało się teraz ustalić lokalizacji.</string>
+    <string name="distance_km">%1$s km</string>
+    <string name="favorites_empty">Stuknij ♡ przy stacji, aby widzieć tu jakość powietrza.</string>
+    <string name="loading_first_time">Pobieram listę stacji…</string>
+    <string name="first_load_failed">Nie udało się pobrać listy stacji. Sprawdź połączenie.</string>
+</resources>

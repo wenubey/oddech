@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Oddech</string>
+    <string name="search_hint">Search city or station</string>
+    <string name="clear_search">Clear search</string>
+    <string name="section_favorites">Your stations</string>
+    <string name="section_nearby">Near you</string>
+    <string name="section_all">All stations (%1$d)</string>
+    <string name="no_results">No stations match “%1$s”</string>
+    <string name="add_favorite">Add %1$s to your stations</string>
+    <string name="remove_favorite">Remove %1$s from your stations</string>
+    <string name="near_me">Show stations near me</string>
+    <string name="location_denied">Location permission denied. You can still search by city.</string>
+    <string name="location_unavailable">Couldn't get your location right now.</string>
+    <string name="distance_km">%1$s km</string>
+    <string name="favorites_empty">Tap ♡ on a station to keep its air quality here.</string>
+    <string name="loading_first_time">Downloading stations…</string>
+    <string name="first_load_failed">Couldn't download the station list. Check your connection.</string>
+</resources>
