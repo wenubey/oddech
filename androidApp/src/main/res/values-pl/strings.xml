@@ -1,4 +1,5 @@
 <resources>
+    <string name="widget_label">Jakość powietrza</string>
     <string name="widget_description">Jakość powietrza na Twoich stacjach</string>
     <string name="widget_empty">Dodaj stację do „Twoich stacji” w Oddech</string>
     <string name="level_very_good">Bardzo dobry</string>
