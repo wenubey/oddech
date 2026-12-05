@@ -19,6 +19,7 @@ class KmpFeatureConventionPlugin : Plugin<Project> {
                 implementation(libs.library("androidx-lifecycle-viewmodelCompose"))
                 implementation(libs.library("androidx-lifecycle-runtimeCompose"))
                 implementation(libs.library("kotlinx-datetime"))
+                implementation(libs.library("compose-materialIconsCore"))
             }
         }
     }
