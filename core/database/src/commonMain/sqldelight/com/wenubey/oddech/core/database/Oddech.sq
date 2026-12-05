@@ -54,3 +54,76 @@ CREATE TABLE sync_state (
     key TEXT NOT NULL PRIMARY KEY,
     synced_at INTEGER NOT NULL
 );
+
+-- ---------------------------------------------------------------- stations
+selectStations:
+SELECT * FROM station ORDER BY city COLLATE NOCASE, name COLLATE NOCASE;
+
+selectStation:
+SELECT * FROM station WHERE id = ?;
+
+upsertStation:
+INSERT OR REPLACE INTO station (id, code, name, city, commune, district, voivodeship, street, latitude, longitude)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteStationsNotIn:
+DELETE FROM station WHERE id NOT IN ?;
+
+-- ---------------------------------------------------------------- favourites
+selectFavoriteIds:
+SELECT station_id FROM favorite ORDER BY added_at;
+
+insertFavorite:
+INSERT OR IGNORE INTO favorite (station_id, added_at) VALUES (?, ?);
+
+deleteFavorite:
+DELETE FROM favorite WHERE station_id = ?;
+
+-- ---------------------------------------------------------------- air-quality index
+selectAllIndexes:
+SELECT * FROM air_index;
+
+selectIndex:
+SELECT * FROM air_index WHERE station_id = ?;
+
+upsertIndex:
+INSERT OR REPLACE INTO air_index (station_id, level, calculated_at, critical_pollutant, fetched_at)
+VALUES (?, ?, ?, ?, ?);
+
+selectPollutantIndexes:
+SELECT * FROM pollutant_index WHERE station_id = ?;
+
+selectAllPollutantIndexes:
+SELECT * FROM pollutant_index;
+
+deletePollutantIndexes:
+DELETE FROM pollutant_index WHERE station_id = ?;
+
+insertPollutantIndex:
+INSERT OR REPLACE INTO pollutant_index (station_id, pollutant, level) VALUES (?, ?, ?);
+
+-- ---------------------------------------------------------------- sensors and measurements
+selectSensors:
+SELECT * FROM sensor WHERE station_id = ? ORDER BY pollutant_code;
+
+deleteSensors:
+DELETE FROM sensor WHERE station_id = ?;
+
+insertSensor:
+INSERT OR REPLACE INTO sensor (id, station_id, pollutant_code, pollutant_name) VALUES (?, ?, ?, ?);
+
+selectMeasurements:
+SELECT * FROM measurement WHERE sensor_id = ? AND measured_at >= ? ORDER BY measured_at;
+
+insertMeasurement:
+INSERT OR REPLACE INTO measurement (sensor_id, measured_at, value) VALUES (?, ?, ?);
+
+deleteMeasurementsBefore:
+DELETE FROM measurement WHERE measured_at < ?;
+
+-- ---------------------------------------------------------------- sync bookkeeping
+selectSyncedAt:
+SELECT synced_at FROM sync_state WHERE key = ?;
+
+upsertSyncedAt:
+INSERT OR REPLACE INTO sync_state (key, synced_at) VALUES (?, ?);
