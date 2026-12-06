@@ -15,9 +15,16 @@ import com.wenubey.oddech.core.model.Station
 import com.wenubey.oddech.core.model.StationSummary
 import com.wenubey.oddech.core.network.GiosApi
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import kotlin.time.Clock
 import kotlin.time.Duration
@@ -91,6 +98,30 @@ internal class OfflineFirstStationRepository(
         // Refresh each favourite; report the first failure but still try the others.
         favorites.map { airQuality.refreshIndex(it.toInt(), force) }
             .firstOrNull { it.isFailure }?.getOrThrow()
+    }
+
+    override suspend fun refreshAllIndexes(force: Boolean, onProgress: (done: Int, total: Int) -> Unit): Result<Unit> =
+        suspendRunCatching {
+            val ids = withContext(io) { queries.selectStationIds().executeAsList() }
+            val permits = Semaphore(MAX_PARALLEL_INDEX_REQUESTS)
+            val progress = Mutex()
+            var done = 0
+            onProgress(0, ids.size)
+            val results = coroutineScope {
+                ids.map { id ->
+                    async {
+                        permits.withPermit { airQuality.refreshIndex(id.toInt(), force) }
+                            .also { progress.withLock { onProgress(++done, ids.size) } }
+                    }
+                }.awaitAll()
+            }
+            // Partial data is still useful on the map; report a failure only when nothing came back.
+            if (results.isNotEmpty() && results.all { it.isFailure }) results.first().getOrThrow()
+        }
+
+    private companion object {
+        /** Keeps the burst polite towards GIOŚ while finishing 280+ stations in a few seconds. */
+        const val MAX_PARALLEL_INDEX_REQUESTS = 6
     }
 }
 

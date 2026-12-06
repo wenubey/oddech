@@ -43,6 +43,7 @@ class FakeStationRepository(initial: List<StationSummary>) : StationRepository {
         state.value = state.value.map { if (it.station.id == stationId) it.copy(isFavorite = favorite) else it }
     }
     override suspend fun refreshFavoriteIndexes(force: Boolean) = Result.success(Unit)
+    override suspend fun refreshAllIndexes(force: Boolean, onProgress: (Int, Int) -> Unit) = Result.success(Unit)
 }
 
 private class FakeLocation(private val result: LocationResult) : LocationProvider {

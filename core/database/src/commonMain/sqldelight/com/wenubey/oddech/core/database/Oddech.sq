@@ -62,6 +62,9 @@ SELECT * FROM station ORDER BY city COLLATE NOCASE, name COLLATE NOCASE;
 selectStation:
 SELECT * FROM station WHERE id = ?;
 
+selectStationIds:
+SELECT id FROM station;
+
 upsertStation:
 INSERT OR REPLACE INTO station (id, code, name, city, commune, district, voivodeship, street, latitude, longitude)
 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
@@ -127,3 +130,16 @@ SELECT synced_at FROM sync_state WHERE key = ?;
 
 upsertSyncedAt:
 INSERT OR REPLACE INTO sync_state (key, synced_at) VALUES (?, ?);
+
+-- ---------------------------------------------------------------- settings
+-- Plain key/value pairs (theme, language); values are enum names.
+CREATE TABLE setting (
+    key TEXT NOT NULL PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
+selectSettings:
+SELECT * FROM setting;
+
+upsertSetting:
+INSERT OR REPLACE INTO setting (key, value) VALUES (?, ?);

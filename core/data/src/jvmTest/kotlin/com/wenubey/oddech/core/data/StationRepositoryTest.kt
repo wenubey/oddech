@@ -111,4 +111,26 @@ class StationRepositoryTest {
         repo.refreshFavoriteIndexes()
         assertEquals(2, api.calls.count { it == "index:1" })
     }
+
+    @Test
+    fun allIndexesAreFetchedWithProgress() = runTest {
+        repo.refreshStations()
+        api.indexes[1] = index(1, AirQualityLevel.BAD)
+        api.indexes[2] = index(2, AirQualityLevel.GOOD)
+        val progress = mutableListOf<Pair<Int, Int>>()
+
+        assertTrue(repo.refreshAllIndexes { done, total -> progress += done to total }.isSuccess)
+
+        assertEquals(listOf(0 to 2, 1 to 2, 2 to 2), progress)
+        val levels = repo.observeStations().first().associate { it.station.id to it.index?.overall }
+        assertEquals(mapOf(1 to AirQualityLevel.BAD, 2 to AirQualityLevel.GOOD), levels)
+    }
+
+    @Test
+    fun allIndexesReportFailureOnlyWhenNothingCameBack() = runTest {
+        repo.refreshStations()
+        api.failWith = IllegalStateException("offline")
+
+        assertTrue(repo.refreshAllIndexes().isFailure)
+    }
 }

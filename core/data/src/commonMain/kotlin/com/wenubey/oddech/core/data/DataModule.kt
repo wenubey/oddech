@@ -19,4 +19,5 @@ val dataModule = module {
     single<Clock> { Clock.System }
     single<AirQualityRepository> { OfflineFirstAirQualityRepository(get(), get(), get(), Dispatchers.Default) }
     single<StationRepository> { OfflineFirstStationRepository(get(), get(), get(), get(), Dispatchers.Default) }
+    single<SettingsRepository> { LocalSettingsRepository(get(), Dispatchers.Default) }
 }

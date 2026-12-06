@@ -45,6 +45,7 @@ private class FakeStations : StationRepository {
         state.value = state.value.map { it.copy(isFavorite = favorite) }
     }
     override suspend fun refreshFavoriteIndexes(force: Boolean) = Result.success(Unit)
+    override suspend fun refreshAllIndexes(force: Boolean, onProgress: (Int, Int) -> Unit) = Result.success(Unit)
 }
 
 private class FakeAirQuality(sensors: List<Sensor>) : AirQualityRepository {
