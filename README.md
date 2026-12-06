@@ -18,11 +18,12 @@ No account, no ads, no tracking.
 
 - Favourite stations with the index from *Very good* to *Very bad* in the official GIOŚ colours, always with a text label
 - Per-pollutant ratings (PM2.5, PM10, NO₂, O₃, SO₂) and a 24-hour chart for every sensor
+- Map of Poland: voivodeships coloured by the median index of their stations, every station as a dot; tap for a pop-up, zoom and pan, colour legend
 - Search by city or street, with or without Polish characters
 - "Near you": approximate location, used once and only on the device (Android, iOS)
 - Android home-screen widget, refreshed hourly by WorkManager
 - Offline-first: the last data is cached and shown without a connection
-- Polish and English, light and dark theme
+- Settings: Polish or English (switchable in the app), light, dark or device theme
 
 ## Tech
 
@@ -46,7 +47,9 @@ core/
 └── designsystem   theme, level colours, components, line chart
 feature/
 ├── stations       list, search, favourites, near you
-└── station        detail: index, pollutants, readings chart
+├── station        detail: index, pollutants, readings chart
+├── map            Poland map (Canvas), region levels, pop-ups
+└── settings       theme and language
 shared/            App(), navigation, Koin setup (the iOS framework)
 androidApp/        Android entry point, widget, refresh worker
 desktopApp/        desktop entry point and installers

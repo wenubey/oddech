@@ -1,1 +1,1 @@
-Pierwsza wersja: indeks jakości powietrza z ponad 280 stacji GIOŚ, stacje w pobliżu, wykres 24 h i widżet.
+Pierwsza wersja: indeks jakości powietrza z ponad 280 stacji GIOŚ, mapa Polski, stacje w pobliżu, wykres 24 h, widżet oraz wybór motywu i języka.

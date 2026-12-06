@@ -1,1 +1,1 @@
-First release: air quality index from 280+ GIOŚ stations, nearby stations, 24-hour chart and a home-screen widget.
+First release: air quality index from 280+ GIOŚ stations, a map of Poland, nearby stations, a 24-hour chart, a home-screen widget, and theme and language settings.

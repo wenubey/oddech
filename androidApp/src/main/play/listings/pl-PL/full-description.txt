@@ -8,6 +8,11 @@ W POBLIŻU
 • Jednym dotknięciem pokaż stacje najbliżej Ciebie
 • Wystarczy przybliżona lokalizacja i nigdy nie opuszcza ona telefonu
 
+MAPA POLSKI
+• Województwa w kolorach jakości powietrza i wszystkie stacje na jednej mapie
+• Dotknij stacji lub województwa, aby zobaczyć szczegóły
+• Przybliżanie i legenda kolorów
+
 SZCZEGÓŁY STACJI
 • Ocena osobno dla PM2,5, PM10, NO₂, O₃ i SO₂
 • Wykres odczytów z ostatnich 24 godzin dla każdego czujnika
@@ -20,8 +25,8 @@ WIDŻET NA EKRAN GŁÓWNY
 
 DZIAŁA BEZ ZASIĘGU
 • Ostatnie dane są zapisywane w telefonie i widoczne także offline
-• Jasny i ciemny motyw
-• Po polsku i po angielsku
+• Jasny, ciemny lub systemowy motyw do wyboru
+• Po polsku i po angielsku, z wyborem języka w aplikacji
 
 PRYWATNOŚĆ
 Bez konta, bez reklam, bez śledzenia. Aplikacja łączy się wyłącznie z publicznym API GIOŚ.

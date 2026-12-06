@@ -8,6 +8,11 @@ NEAR YOU
 • One tap shows the stations closest to you
 • Approximate location is enough, and it never leaves your phone
 
+MAP OF POLAND
+• Voivodeships coloured by air quality and every station on one map
+• Tap a station or a voivodeship for details
+• Zoom in, with a colour legend
+
 STATION DETAILS
 • A separate rating for PM2.5, PM10, NO₂, O₃ and SO₂
 • A chart of the last 24 hours of readings for every sensor
@@ -20,8 +25,8 @@ HOME-SCREEN WIDGET
 
 WORKS WITHOUT SIGNAL
 • The latest data is saved on your phone and stays visible offline
-• Light and dark themes
-• English and Polish
+• Light, dark or device theme
+• English and Polish, switchable in the app
 
 PRIVATE BY DESIGN
 No account, no ads, no tracking. The app only talks to the public GIOŚ API.
