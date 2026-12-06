@@ -69,7 +69,8 @@ import org.koin.compose.viewmodel.koinViewModel
 fun StationsRoute(onOpenStation: (Int) -> Unit, viewModel: StationsViewModel = koinViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     StationsScreen(
-        state = state,
+        // The field shows the synchronous query; the lists come from the (possibly a frame later) state.
+        state = state.copy(query = viewModel.query),
         onQueryChange = viewModel::onQueryChange,
         onToggleFavorite = viewModel::onToggleFavorite,
         onRefresh = viewModel::onRefresh,

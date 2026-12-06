@@ -1,5 +1,8 @@
 package com.wenubey.oddech.feature.stations
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.wenubey.oddech.core.data.StationRepository
@@ -85,7 +88,18 @@ class StationsViewModel(
         refresh(force = false)
     }
 
-    fun onQueryChange(query: String) = controls.update { it.copy(query = query) }
+    /**
+     * The search text as Compose state, set synchronously on every keystroke. The text field must not
+     * read it back from [uiState], which is computed off the main thread: a late value moves the cursor
+     * and reorders fast typing ("war" became "awr").
+     */
+    var query by mutableStateOf("")
+        private set
+
+    fun onQueryChange(query: String) {
+        this.query = query
+        controls.update { it.copy(query = query) }
+    }
 
     fun onToggleFavorite(stationId: Int, favorite: Boolean) {
         viewModelScope.launch {

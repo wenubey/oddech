@@ -73,6 +73,14 @@ class StationsViewModelTest {
     private suspend fun StationsViewModel.loaded() = uiState.first { it.totalStations > 0 }
 
     @Test
+    fun queryIsUpdatedSynchronouslyForTheTextField() = runTest {
+        val vm = StationsViewModel(repo(), NoLocationProvider)
+        "war".forEachIndexed { i, _ -> vm.onQueryChange("war".take(i + 1)) }
+        assertEquals("war", vm.query) // read straight back, before any state is recomputed
+        assertEquals(listOf("Warszawa, Marszałkowska"), vm.uiState.first { it.query == "war" }.results.map { it.name })
+    }
+
+    @Test
     fun searchIgnoresCaseAndPolishLetters() = runTest {
         val vm = StationsViewModel(repo(), NoLocationProvider)
         vm.onQueryChange("LODZ")
