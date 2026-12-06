@@ -1,0 +1,14 @@
+<resources>
+    <string name="map_title">Mapa jakości powietrza</string>
+    <string name="map_refresh">Odśwież</string>
+    <string name="map_loading">Pobieram indeksy stacji… %1$d/%2$d</string>
+    <string name="map_zoom_in">Przybliż</string>
+    <string name="map_zoom_out">Oddal</string>
+    <string name="map_reset">Pokaż całą Polskę</string>
+    <string name="map_details">Szczegóły stacji</string>
+    <string name="map_close">Zamknij</string>
+    <string name="map_updated">Aktualizacja %1$s</string>
+    <string name="map_region_stations">Stacje: %1$d, z danymi: %2$d</string>
+    <string name="map_region_note">Kolor: mediana indeksów stacji w województwie</string>
+    <string name="map_description">Mapa Polski: województwa i %1$d stacji w kolorach jakości powietrza. Dotknij stacji lub województwa, aby zobaczyć szczegóły.</string>
+</resources>

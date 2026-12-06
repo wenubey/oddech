@@ -1,0 +1,14 @@
+<resources>
+    <string name="map_title">Air quality map</string>
+    <string name="map_refresh">Refresh</string>
+    <string name="map_loading">Downloading station indexes… %1$d/%2$d</string>
+    <string name="map_zoom_in">Zoom in</string>
+    <string name="map_zoom_out">Zoom out</string>
+    <string name="map_reset">Show all of Poland</string>
+    <string name="map_details">Station details</string>
+    <string name="map_close">Close</string>
+    <string name="map_updated">Updated %1$s</string>
+    <string name="map_region_stations">%1$d stations, %2$d with data</string>
+    <string name="map_region_note">Colour: the median index of its stations</string>
+    <string name="map_description">Map of Poland: voivodeships and %1$d stations coloured by air quality. Tap a station or a region for details.</string>
+</resources>
