@@ -1,0 +1,12 @@
+<resources>
+    <string name="settings_title">Ustawienia</string>
+    <string name="settings_theme">Motyw</string>
+    <string name="theme_system">Jak w urządzeniu</string>
+    <string name="theme_light">Jasny</string>
+    <string name="theme_dark">Ciemny</string>
+    <string name="settings_language">Język</string>
+    <string name="language_system">Jak w urządzeniu</string>
+    <string name="settings_about">O aplikacji</string>
+    <string name="about_privacy">Polityka prywatności</string>
+    <string name="about_source">Kod źródłowy</string>
+</resources>

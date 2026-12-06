@@ -1,0 +1,5 @@
+<resources>
+    <string name="nav_stations">Stacje</string>
+    <string name="nav_map">Mapa</string>
+    <string name="nav_settings">Ustawienia</string>
+</resources>
