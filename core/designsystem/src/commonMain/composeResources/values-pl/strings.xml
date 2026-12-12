@@ -17,4 +17,5 @@
     <string name="status_retry">Ponów</string>
     <string name="updated_at">Zaktualizowano %1$s</string>
     <string name="data_source">Dane: Główny Inspektorat Ochrony Środowiska (GIOŚ)</string>
+    <string name="data_disclaimer">Oddech jest niezależną aplikacją. Nie jest aplikacją rządową i nie reprezentuje GIOŚ ani żadnego urzędu.</string>
 </resources>

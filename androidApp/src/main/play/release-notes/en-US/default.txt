@@ -1,1 +1,1 @@
-First release: air quality index from 280+ GIOŚ stations, a map of Poland, nearby stations, a 24-hour chart, a home-screen widget, and theme and language settings.
+Every screen with air quality data now links to the official GIOŚ source (powietrze.gios.gov.pl) and states that Oddech is an independent app, not a government one.

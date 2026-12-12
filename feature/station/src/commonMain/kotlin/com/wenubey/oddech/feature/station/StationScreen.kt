@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wenubey.oddech.core.designsystem.ChartPoint
+import com.wenubey.oddech.core.designsystem.DataSourceNote
 import com.wenubey.oddech.core.designsystem.IndexHero
 import com.wenubey.oddech.core.designsystem.LevelBadge
 import com.wenubey.oddech.core.designsystem.LineChart
@@ -127,6 +128,7 @@ fun StationScreen(
                         item { SensorChips(state, onSelectSensor) }
                         item { Readings(state) }
                     }
+                    item { DataSourceNote(Modifier.padding(top = 8.dp)) }
                 }
             }
         }

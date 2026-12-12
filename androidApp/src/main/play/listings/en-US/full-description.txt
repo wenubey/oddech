@@ -1,3 +1,5 @@
+Oddech is NOT a government app and does not represent GIOŚ or any government body. Data comes from the official source: Chief Inspectorate of Environmental Protection (GIOŚ), https://powietrze.gios.gov.pl
+
 Oddech ("breath" in Polish) shows you what you're breathing. The current air quality index from every monitoring station of Poland's Chief Inspectorate of Environmental Protection (GIOŚ), in a simple, readable form.
 
 YOUR STATIONS
@@ -31,4 +33,10 @@ WORKS WITHOUT SIGNAL
 PRIVATE BY DESIGN
 No account, no ads, no tracking. The app only talks to the public GIOŚ API.
 
-Data: Chief Inspectorate of Environmental Protection (GIOŚ). Oddech is an independent app and is not affiliated with GIOŚ or any government body.
+DATA SOURCE
+All air quality data comes from Poland's Chief Inspectorate of Environmental Protection (GIOŚ):
+• "Jakość powietrza" portal: https://powietrze.gios.gov.pl
+• Public GIOŚ API: https://api.gios.gov.pl/pjp-api/swagger-ui/
+
+DISCLAIMER
+Oddech is an independent app. It is not a government app, does not represent GIOŚ or any public authority, and is not affiliated with or authorised by them. For official information, see https://powietrze.gios.gov.pl

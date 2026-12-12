@@ -1,3 +1,5 @@
+Oddech NIE jest aplikacją rządową i nie reprezentuje GIOŚ ani żadnego urzędu. Dane pochodzą z oficjalnego źródła: Główny Inspektorat Ochrony Środowiska (GIOŚ), https://powietrze.gios.gov.pl
+
 Oddech pokazuje, czym oddychasz. Aktualny indeks jakości powietrza ze wszystkich stacji pomiarowych Głównego Inspektoratu Ochrony Środowiska (GIOŚ) w Polsce, w prostej i czytelnej formie.
 
 TWOJE STACJE
@@ -31,4 +33,10 @@ DZIAŁA BEZ ZASIĘGU
 PRYWATNOŚĆ
 Bez konta, bez reklam, bez śledzenia. Aplikacja łączy się wyłącznie z publicznym API GIOŚ.
 
-Dane: Główny Inspektorat Ochrony Środowiska (GIOŚ). Oddech jest niezależną aplikacją i nie jest powiązany z GIOŚ ani z żadnym urzędem.
+ŹRÓDŁO DANYCH
+Wszystkie dane o jakości powietrza pochodzą od Głównego Inspektoratu Ochrony Środowiska (GIOŚ):
+• Portal „Jakość powietrza”: https://powietrze.gios.gov.pl
+• Publiczne API GIOŚ: https://api.gios.gov.pl/pjp-api/swagger-ui/
+
+ZASTRZEŻENIE
+Oddech jest niezależną aplikacją. Nie jest aplikacją rządową, nie reprezentuje GIOŚ ani żadnego organu administracji publicznej i nie jest z nimi powiązany ani przez nie autoryzowany. Oficjalne i wiążące informacje znajdziesz na https://powietrze.gios.gov.pl

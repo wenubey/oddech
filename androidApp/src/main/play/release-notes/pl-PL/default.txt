@@ -1,1 +1,1 @@
-Pierwsza wersja: indeks jakości powietrza z ponad 280 stacji GIOŚ, mapa Polski, stacje w pobliżu, wykres 24 h, widżet oraz wybór motywu i języka.
+Każdy ekran z danymi o jakości powietrza zawiera teraz link do oficjalnego źródła GIOŚ (powietrze.gios.gov.pl) oraz informację, że Oddech jest niezależną aplikacją, a nie rządową.

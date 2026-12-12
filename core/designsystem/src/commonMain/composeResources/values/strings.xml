@@ -17,4 +17,5 @@
     <string name="status_retry">Retry</string>
     <string name="updated_at">Updated %1$s</string>
     <string name="data_source">Data: Chief Inspectorate of Environmental Protection (GIOŚ)</string>
+    <string name="data_disclaimer">Oddech is an independent app. It is not a government app and does not represent GIOŚ or any public authority.</string>
 </resources>

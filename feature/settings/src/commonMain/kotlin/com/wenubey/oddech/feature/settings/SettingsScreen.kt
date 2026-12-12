@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.wenubey.oddech.core.designsystem.DataSourceNote
 import com.wenubey.oddech.core.designsystem.SectionHeader
 import com.wenubey.oddech.core.model.AppLanguage
 import com.wenubey.oddech.core.model.AppSettings
@@ -93,12 +94,7 @@ fun SettingsScreen(
             )
 
             SectionHeader(stringResource(Res.string.settings_about), Modifier.padding(top = 16.dp))
-            Text(
-                "Oddech · GIOŚ",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(vertical = 4.dp),
-            )
+            DataSourceNote(Modifier.padding(horizontal = 4.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TextButton(onClick = { uriHandler.openUri(PRIVACY_URL) }) { Text(stringResource(Res.string.about_privacy)) }
                 TextButton(onClick = { uriHandler.openUri(SOURCE_URL) }) { Text(stringResource(Res.string.about_source)) }

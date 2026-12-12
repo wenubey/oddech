@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,6 +20,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -27,6 +29,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.wenubey.oddech.core.designsystem.generated.resources.Res
+import com.wenubey.oddech.core.designsystem.generated.resources.data_disclaimer
+import com.wenubey.oddech.core.designsystem.generated.resources.data_source
 import com.wenubey.oddech.core.designsystem.generated.resources.status_offline
 import com.wenubey.oddech.core.designsystem.generated.resources.status_retry
 import com.wenubey.oddech.core.model.AirQualityLevel
@@ -109,6 +113,33 @@ fun OfflineBanner(onRetry: () -> Unit, modifier: Modifier = Modifier) {
             Spacer(Modifier.width(8.dp))
             TextButton(onClick = onRetry) { Text(stringResource(Res.string.status_retry)) }
         }
+    }
+}
+
+/** The official GIOŚ portal the data comes from. */
+const val GIOS_SOURCE_URL = "https://powietrze.gios.gov.pl"
+
+/**
+ * Where the data comes from, with a link to it, and that the app is not a government one.
+ * Play's Misleading Claims policy requires both inside apps that show government data.
+ */
+@Composable
+fun DataSourceNote(modifier: Modifier = Modifier) {
+    val uriHandler = LocalUriHandler.current
+    Column(modifier.fillMaxWidth()) {
+        Text(
+            stringResource(Res.string.data_source),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        TextButton(onClick = { uriHandler.openUri(GIOS_SOURCE_URL) }, contentPadding = PaddingValues(horizontal = 0.dp)) {
+            Text(GIOS_SOURCE_URL.removePrefix("https://"))
+        }
+        Text(
+            stringResource(Res.string.data_disclaimer),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
